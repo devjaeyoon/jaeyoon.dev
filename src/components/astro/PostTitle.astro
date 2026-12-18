@@ -15,7 +15,12 @@ const { category, title, createdAt, thumbnail } = Astro.props;
 ---
 
 <section class="px-0 py-[53px] text-center xl:py-[68px]">
-  <p class="text-xl font-bold leading-8 tracking-[-1px]">{category}</p>
+  <a
+    href={`/posts/?category=${encodeURIComponent(category)}`}
+    class="text-xl font-bold leading-8 tracking-[-1px] underline-offset-4 hover:underline"
+  >
+    {category}
+  </a>
   <h1
     class="mt-5 text-4xl font-bold leading-10 tracking-[-1px] xl:mt-[26px] xl:text-[44px] xl:leading-[56px]"
   >

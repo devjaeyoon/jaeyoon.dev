@@ -1,20 +1,36 @@
 ---
 import { getCollection, render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
+import PostNavigation from "@/components/astro/PostNavigation.astro";
 import PostTitle from "@/components/astro/PostTitle.astro";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import Giscus from "@/components/react/Giscus";
 import PostLayout from "@/layouts/PostLayout.astro";
+import { getAdjacentPosts, getSeriesPosts } from "@/lib/postNavigation";
+import { getPostCards, type PostCardData } from "@/lib/posts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
+  const [posts, postCards] = await Promise.all([getCollection("posts"), getPostCards()]);
+  const toNavPost = ({ slug, title }: PostCardData) => ({ slug, title });
 
-  return posts.map((post) => ({
-    params: { slug: post.data.slug },
-    props: { post },
-  }));
+  return posts.map((post) => {
+    const { older, newer } = getAdjacentPosts(postCards, post.data.slug);
+
+    return {
+      params: { slug: post.data.slug },
+      props: {
+        post,
+        older: older && toNavPost(older),
+        newer: newer && toNavPost(newer),
+        seriesPosts: getSeriesPosts(postCards, post.data.series).map(toNavPost),
+      },
+    };
+  });
 }
 
-const { post } = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post, older, newer, seriesPosts } = Astro.props;
 const { Content } = await render(post);
 const thumbnailSrc = post.data.thumbnail?.src;
 ---
@@ -34,6 +50,13 @@ const thumbnailSrc = post.data.thumbnail?.src;
     <div class="prose mx-auto max-w-none px-0 pb-16">
       <Content components={mdxComponents} />
     </div>
+    <PostNavigation
+      currentSlug={post.data.slug}
+      series={post.data.series}
+      seriesPosts={seriesPosts}
+      older={older}
+      newer={newer}
+    />
     <Giscus client:idle />
   </article>
 </PostLayout>
