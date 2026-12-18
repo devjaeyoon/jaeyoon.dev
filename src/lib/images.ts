@@ -9,8 +9,9 @@ type PostImagePreset = {
 export const POST_IMAGE_PRESETS = {
   card: {
     width: 720,
-    widths: [360, 720, 1280],
-    sizes: "(max-width: 639px) calc(100vw - 20px), (max-width: 767px) calc(50vw - 22px), 330px",
+    widths: [224, 360, 720, 1280],
+    // 768px 미만은 가로형 행의 112px 썸네일, 768~1023px은 2열, 그 이상은 3열 카드
+    sizes: "(max-width: 767px) 112px, (max-width: 1023px) calc(50vw - 22px), 330px",
   },
   cover: {
     width: 768,

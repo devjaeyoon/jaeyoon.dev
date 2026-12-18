@@ -37,9 +37,11 @@ export default function PostsList({ posts, categories }: PostsListProps) {
         selectedCategory={selectedCategory}
         onSelectCategory={handleCategorySelect}
       />
-      <ul className="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid list-none grid-cols-1 divide-y divide-(--border-color) p-0 md:grid-cols-2 md:gap-6 md:divide-y-0 lg:grid-cols-3 md:mt-8">
         {filteredPosts.map((post) => (
-          <PostCard key={post.slug} post={post} />
+          <li key={post.slug}>
+            <PostCard post={post} />
+          </li>
         ))}
       </ul>
     </div>
