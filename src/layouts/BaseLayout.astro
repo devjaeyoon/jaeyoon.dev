@@ -37,7 +37,8 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.href} />
 
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
@@ -46,44 +47,25 @@ const ogImage = new URL(image, Astro.site);
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <script is:inline>
-      (() => {
-        // ThemeToggler.tsx의 THEME_STORAGE_KEY와 같아야 한다.
-        // 사용자가 직접 고른 테마만 저장한다. 예전 "theme" 키는 모든 방문자에게 저장돼 있어 버린다.
-        const STORAGE_KEY = "theme-preference";
-        const root = document.documentElement;
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      const theme = (() => {
+        if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
+          return localStorage.getItem("theme");
+        }
 
-        const getSavedTheme = () => {
-          try {
-            localStorage.removeItem("theme");
-            const saved = localStorage.getItem(STORAGE_KEY);
-            return saved === "dark" || saved === "light" ? saved : null;
-          } catch {
-            return null;
-          }
-        };
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          return "dark";
+        }
 
-        const applyTheme = (isDark) => {
-          root.classList.toggle("dark", isDark);
-          themeColor?.setAttribute("content", isDark ? "#1a202c" : "#ffffff");
-        };
-
-        const savedTheme = getSavedTheme();
-        applyTheme(savedTheme ? savedTheme === "dark" : systemDark.matches);
-
-        // 테마를 바꾸는 곳(토글 버튼, OS 설정)은 theme-change 이벤트만 보내고 적용은 여기서 한다.
-        window.addEventListener("theme-change", (event) => applyTheme(event.detail));
-
-        // 직접 고른 테마가 없으면 OS 설정이 바뀔 때 따라간다.
-        systemDark.addEventListener("change", (event) => {
-          if (getSavedTheme()) {
-            return;
-          }
-
-          window.dispatchEvent(new CustomEvent("theme-change", { detail: event.matches }));
-        });
+        return "light";
       })();
+
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+
+      window.localStorage.setItem("theme", theme);
     </script>
     {
       import.meta.env.PROD && (

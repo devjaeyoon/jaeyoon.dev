@@ -1,76 +1,17 @@
 ---
-import PostCard from "@/components/react/PostCard";
+import RecentPostSection from "@/components/astro/RecentPostSection.astro";
+import SlidePost from "@/components/react/SlidePost";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getPostCards, optimizePostImages } from "@/lib/posts";
 
-const FEATURED_POST_COUNT = 3;
-const LATEST_POST_COUNT = 6;
-const GITHUB_URL = "https://github.com/devjaeyoon";
-
 const allPosts = await getPostCards();
-const featuredPosts = await optimizePostImages(
-  allPosts.filter((post) => post.recommended).slice(0, FEATURED_POST_COUNT),
-  "featured",
+const developmentPosts = await optimizePostImages(
+  allPosts.filter((post) => post.development),
+  "hero",
 );
-const featuredSlugs = new Set(featuredPosts.map((post) => post.slug));
-const latestPosts = await optimizePostImages(
-  allPosts.filter((post) => !featuredSlugs.has(post.slug)).slice(0, LATEST_POST_COUNT),
-  "card",
-);
-
-const sectionTitleClass = "text-2xl font-extrabold md:text-[32px]";
-const pillLinkClass =
-  "inline-flex h-10 items-center rounded-full border border-gray-300 px-4 text-sm font-semibold hover:border-foreground dark:border-gray-600 dark:hover:border-foreground";
 ---
 
 <MainLayout>
-  <section class="pt-14 md:pt-20">
-    <h1 class="text-[28px] leading-[1.35] font-extrabold tracking-tight md:text-[40px]">
-      안녕하세요,<br />주니어 프론트엔드 개발자 이재윤입니다.
-    </h1>
-    <p class="mt-4 text-base leading-7 text-muted md:text-lg md:leading-8">
-      소프트웨어 개발과 프로젝트 경험을 기록합니다.
-    </p>
-    <ul class="mt-6 flex list-none gap-2 p-0">
-      <li><a href="/about/" class={pillLinkClass}>소개</a></li>
-      <li><a href={GITHUB_URL} class={pillLinkClass}>GitHub</a></li>
-    </ul>
-  </section>
-
-  {
-    featuredPosts.length > 0 && (
-      <section class="pt-16 md:pt-20" aria-labelledby="featured-title">
-        <h2 id="featured-title" class={sectionTitleClass}>
-          대표 글
-        </h2>
-        <ul class="mt-5 grid list-none grid-cols-1 gap-6 p-0 md:mt-8 md:grid-cols-3">
-          {featuredPosts.map((post) => (
-            <li>
-              <PostCard post={post} titleAs="h3" layout="card" />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <section class="pt-16 md:pt-20" aria-labelledby="latest-title">
-    <div class="flex items-end justify-between gap-4">
-      <h2 id="latest-title" class={sectionTitleClass}>최신 글</h2>
-      <a href="/posts/" class="text-sm font-semibold underline-offset-4 hover:underline">
-        전체 글 보기 <span aria-hidden="true">→</span>
-      </a>
-    </div>
-    <ul
-      class="mt-4 grid list-none grid-cols-1 divide-y divide-(--border-color) p-0 md:mt-8 md:grid-cols-2 md:gap-6 md:divide-y-0 lg:grid-cols-3"
-    >
-      {
-        latestPosts.map((post) => (
-          <li>
-            <PostCard post={post} titleAs="h3" />
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <SlidePost client:visible name="개발 게시물" posts={developmentPosts} />
+  <RecentPostSection posts={allPosts} />
 </MainLayout>

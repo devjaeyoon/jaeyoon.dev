@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const FRAMER_TRANSITION = {
   type: "spring",
@@ -103,36 +103,19 @@ function SunIcon() {
   );
 }
 
-// BaseLayout.astro 인라인 스크립트의 STORAGE_KEY와 같아야 한다.
-const THEME_STORAGE_KEY = "theme-preference";
-
 export default function ThemeToggler() {
   const [isDark, setIsDark] = useState(false);
-  const [toggleCount, setToggleCount] = useState(0);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
-
-    const onThemeChange = (event: Event) => {
-      setIsDark((event as CustomEvent<boolean>).detail);
-    };
-
-    window.addEventListener("theme-change", onThemeChange);
-
-    return () => window.removeEventListener("theme-change", onThemeChange);
   }, []);
 
   function toggleTheme() {
     const nextDark = !document.documentElement.classList.contains("dark");
 
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
-    } catch {
-      // 저장할 수 없어도 지금 페이지의 테마는 바꾼다.
-    }
-
-    setToggleCount((count) => count + 1);
-    // 클래스와 theme-color는 BaseLayout 인라인 스크립트가 이 이벤트를 받아 적용한다.
+    document.documentElement.classList.toggle("dark", nextDark);
+    localStorage.setItem("theme", nextDark ? "dark" : "light");
+    setIsDark(nextDark);
     window.dispatchEvent(new CustomEvent("theme-change", { detail: nextDark }));
   }
 
@@ -140,18 +123,10 @@ export default function ThemeToggler() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="flex items-center rounded-md px-3 py-1 text-sm"
+      className="rounded-md px-3 py-1 text-sm"
       aria-label={isDark ? "라이트 모드로 전환" : "다크 모드로 전환"}
     >
-      {/* 하이드레이션 전에도 맞는 아이콘이 보이게 CSS로 고르고, 누를 때마다 key를 바꿔 애니메이션을 다시 재생한다. */}
-      <Fragment key={toggleCount}>
-        <span className="block dark:hidden">
-          <MoonIcon />
-        </span>
-        <span className="hidden dark:block">
-          <SunIcon />
-        </span>
-      </Fragment>
+      {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }

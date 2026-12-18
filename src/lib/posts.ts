@@ -22,10 +22,9 @@ export type PostCardData = {
   title: string;
   description: string;
   category: string;
-  series?: string;
   createdAt: string;
   thumbnail?: CollectionEntry<"posts">["data"]["thumbnail"];
-  recommended: boolean;
+  development: boolean;
 };
 
 export type ResponsivePostCardData = Omit<PostCardData, "thumbnail"> & {
@@ -38,10 +37,9 @@ export function toPostCardData(post: CollectionEntry<"posts">): PostCardData {
     title: post.data.title,
     description: post.data.description,
     category: post.data.category,
-    series: post.data.series,
     createdAt: post.data.createdAt,
     thumbnail: post.data.thumbnail,
-    recommended: post.data.recommended,
+    development: post.data.development ?? false,
   };
 }
 

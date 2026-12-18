@@ -8,45 +8,42 @@ interface Props {
   category: string;
   title: string;
   createdAt: string;
-  readingMinutes: number;
   thumbnail?: CollectionEntry<"posts">["data"]["thumbnail"];
 }
 
-const { category, title, createdAt, readingMinutes, thumbnail } = Astro.props;
+const { category, title, createdAt, thumbnail } = Astro.props;
 ---
 
 <section class="px-0 py-[53px] text-center xl:py-[68px]">
-  <a
-    href={`/posts/?category=${encodeURIComponent(category)}`}
-    class="text-xl font-bold leading-8 tracking-[-1px] underline-offset-4 hover:underline"
-  >
-    {category}
-  </a>
+  <p class="text-xl font-bold leading-8 tracking-[-1px]">{category}</p>
   <h1
     class="mt-5 text-4xl font-bold leading-10 tracking-[-1px] xl:mt-[26px] xl:text-[44px] xl:leading-[56px]"
   >
     {title}
   </h1>
-  <p class="mt-5 text-base font-bold tracking-[-1px] text-muted xl:mt-[26px]">
-    <time datetime={toHtmlDateTime(createdAt)}>{createdAt}</time>
-    <span aria-hidden="true"> · </span>
-    <span>읽는 데 약 {readingMinutes}분</span>
-  </p>
+  <time
+    datetime={toHtmlDateTime(createdAt)}
+    class="block mt-5 text-base font-bold tracking-[-1px] text-[#9e9e9e] xl:mt-[26px]"
+  >
+    {createdAt}
+  </time>
   {
     thumbnail && (
-      <div class="mt-10 overflow-hidden rounded-[15px] isolate">
-        <Image
-          src={thumbnail}
-          width={POST_IMAGE_PRESETS.cover.width}
-          widths={POST_IMAGE_PRESETS.cover.widths}
-          sizes={POST_IMAGE_PRESETS.cover.sizes}
-          format={POST_IMAGE_FORMAT}
-          quality={POST_IMAGE_QUALITY}
-          alt={`${title} 게시글 대표 이미지`}
-          class="h-auto max-h-[480px] w-full object-cover"
-          loading="eager"
-          fetchpriority="high"
-        />
+      <div class="mx-auto mt-10 h-[375px] w-full max-w-[768px]">
+        <div class="relative isolate h-full w-full overflow-hidden rounded-[15px]">
+          <Image
+            src={thumbnail}
+            width={POST_IMAGE_PRESETS.cover.width}
+            widths={POST_IMAGE_PRESETS.cover.widths}
+            sizes={POST_IMAGE_PRESETS.cover.sizes}
+            format={POST_IMAGE_FORMAT}
+            quality={POST_IMAGE_QUALITY}
+            alt={`${title} 게시글 대표 이미지`}
+            class="h-full w-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
       </div>
     )
   }

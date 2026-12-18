@@ -12,7 +12,7 @@
 
   --color-background: var(--bg-color);
   --color-foreground: var(--fg-color);
-  --color-muted: var(--muted-color);
+  --color-muted: #595959;
   --color-gray-700: #2d3748;
   --color-gray-800: #1a202c;
 
@@ -25,8 +25,6 @@
   --header-bg: #ffffff;
   --card-bg: #ffffff;
   --border-color: #e2e8f0;
-  --muted-color: #595959;
-  --link-color: #2b6cb0;
 }
 
 .dark {
@@ -35,8 +33,6 @@
   --header-bg: #1a202c;
   --card-bg: #2d3748;
   --border-color: #4a5568;
-  --muted-color: #a0aec0;
-  --link-color: #63b3ed;
 }
 
 @layer base {
@@ -45,15 +41,8 @@
     scroll-behavior: smooth;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
   body {
-    /* 본문이 짧은 페이지에서도 푸터가 화면 맨 아래에 붙도록 main이 남는 높이를 채운다 */
-    @apply flex min-h-screen flex-col bg-background text-foreground antialiased font-sans;
+    @apply min-h-screen bg-background text-foreground antialiased font-sans;
     word-break: keep-all;
   }
 }
@@ -61,13 +50,17 @@
 .prose {
   --tw-prose-body: var(--fg-color);
   --tw-prose-headings: var(--fg-color);
-  --tw-prose-links: var(--link-color);
+  --tw-prose-links: #3182ce;
   --tw-prose-bold: var(--fg-color);
   --tw-prose-bullets: #9ca3af;
   --tw-prose-hr: var(--border-color);
   --tw-prose-code: var(--fg-color);
   --tw-prose-pre-bg: #1e1e1e;
   --tw-prose-pre-code: #e5e7eb;
+}
+
+.dark .prose {
+  --tw-prose-links: #63b3ed;
 }
 
 .prose h1 {
@@ -91,20 +84,7 @@
 }
 
 .prose a {
-  @apply font-semibold text-(--link-color) underline;
-}
-
-/* 소제목 옆 '#' 링크: 마우스를 올리거나 키보드로 소제목에 닿았을 때만 보인다 */
-.prose .heading-anchor {
-  @apply ml-2 font-normal text-muted no-underline opacity-0 transition-opacity;
-}
-
-.prose .heading-anchor::before {
-  content: "#";
-}
-
-.prose :is(h1, h2, h3):hover .heading-anchor {
-  @apply opacity-100;
+  @apply font-semibold text-blue-500 underline;
 }
 
 .prose hr {

@@ -1,40 +1,21 @@
 ---
 import { getCollection, render } from "astro:content";
-import type { InferGetStaticPropsType } from "astro";
-import PostNavigation from "@/components/astro/PostNavigation.astro";
 import PostTitle from "@/components/astro/PostTitle.astro";
-import TableOfContents from "@/components/astro/TableOfContents.astro";
 import { mdxComponents } from "@/components/mdx/MdxComponents";
 import Giscus from "@/components/react/Giscus";
 import PostLayout from "@/layouts/PostLayout.astro";
-import { getAdjacentPosts, getSeriesPosts } from "@/lib/postNavigation";
-import { getPostCards, type PostCardData } from "@/lib/posts";
-import { estimateReadingMinutes } from "@/lib/readingTime";
 
 export async function getStaticPaths() {
-  const [posts, postCards] = await Promise.all([getCollection("posts"), getPostCards()]);
-  const toNavPost = ({ slug, title }: PostCardData) => ({ slug, title });
+  const posts = await getCollection("posts");
 
-  return posts.map((post) => {
-    const { older, newer } = getAdjacentPosts(postCards, post.data.slug);
-
-    return {
-      params: { slug: post.data.slug },
-      props: {
-        post,
-        older: older && toNavPost(older),
-        newer: newer && toNavPost(newer),
-        seriesPosts: getSeriesPosts(postCards, post.data.series).map(toNavPost),
-      },
-    };
-  });
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
 }
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-
-const { post, older, newer, seriesPosts } = Astro.props;
-const { Content, headings } = await render(post);
-const readingMinutes = estimateReadingMinutes(post.body ?? "");
+const { post } = Astro.props;
+const { Content } = await render(post);
 const thumbnailSrc = post.data.thumbnail?.src;
 ---
 
@@ -43,28 +24,16 @@ const thumbnailSrc = post.data.thumbnail?.src;
   description={post.data.description}
   image={thumbnailSrc}
 >
-  <article class="mx-auto w-full max-w-[768px]">
+  <article>
     <PostTitle
       category={post.data.category}
       title={post.data.title}
       createdAt={post.data.createdAt}
-      readingMinutes={readingMinutes}
       thumbnail={post.data.thumbnail}
     />
-    <div class="relative">
-      <TableOfContents headings={headings} variant="side" />
-      <TableOfContents headings={headings} variant="inline" />
-      <div class="prose mx-auto max-w-none px-0 pb-16">
-        <Content components={mdxComponents} />
-      </div>
+    <div class="prose mx-auto max-w-none px-0 pb-16">
+      <Content components={mdxComponents} />
     </div>
-    <PostNavigation
-      currentSlug={post.data.slug}
-      series={post.data.series}
-      seriesPosts={seriesPosts}
-      older={older}
-      newer={newer}
-    />
     <Giscus client:idle />
   </article>
 </PostLayout>
