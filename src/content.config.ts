@@ -18,6 +18,8 @@ const posts = defineCollection({
       description: z.string(),
       thumbnail: image().optional(),
       category: z.string(),
+      // 연재 이름. 같은 값을 가진 글끼리 날짜순으로 묶여 글 끝에 시리즈 목록이 보인다.
+      series: z.string().optional(),
       createdAt: postDateSchema,
       // 홈 '대표 글'에 보일 글. 3개까지 날짜순으로 보인다.
       recommended: z.boolean().optional().default(false),
