@@ -37,8 +37,8 @@ function CategoryTab({
         className={cn(
           "rounded-[5px] border px-4 py-2 text-sm",
           isSelected
-            ? "border-black bg-white text-black dark:border-white dark:bg-gray-800 dark:text-white"
-            : "border-gray-100 bg-white text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white",
+            ? "border-foreground bg-foreground text-background"
+            : "border-gray-300 bg-background text-foreground dark:border-gray-600",
         )}
       >
         {title}

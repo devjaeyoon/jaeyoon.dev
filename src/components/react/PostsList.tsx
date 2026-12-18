@@ -32,7 +32,7 @@ function PostListItem({ post }: { post: ResponsivePostCardData }) {
           <h2 className="mt-1.5 line-clamp-2 h-14 text-[19px] font-bold leading-7 tracking-[-1px]">
             {post.title}
           </h2>
-          <p className="mt-[22px] truncate text-[13px] font-medium leading-4 text-[#595959]">
+          <p className="mt-[22px] truncate text-[13px] font-medium leading-4 text-muted">
             {post.createdAt}
           </p>
         </div>
