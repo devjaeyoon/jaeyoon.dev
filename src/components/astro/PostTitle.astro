@@ -8,10 +8,11 @@ interface Props {
   category: string;
   title: string;
   createdAt: string;
+  readingMinutes: number;
   thumbnail?: CollectionEntry<"posts">["data"]["thumbnail"];
 }
 
-const { category, title, createdAt, thumbnail } = Astro.props;
+const { category, title, createdAt, readingMinutes, thumbnail } = Astro.props;
 ---
 
 <section class="px-0 py-[53px] text-center xl:py-[68px]">
@@ -26,12 +27,11 @@ const { category, title, createdAt, thumbnail } = Astro.props;
   >
     {title}
   </h1>
-  <time
-    datetime={toHtmlDateTime(createdAt)}
-    class="block mt-5 text-base font-bold tracking-[-1px] text-muted xl:mt-[26px]"
-  >
-    {createdAt}
-  </time>
+  <p class="mt-5 text-base font-bold tracking-[-1px] text-muted xl:mt-[26px]">
+    <time datetime={toHtmlDateTime(createdAt)}>{createdAt}</time>
+    <span aria-hidden="true"> · </span>
+    <span>읽는 데 약 {readingMinutes}분</span>
+  </p>
   {
     thumbnail && (
       <div class="mt-10 overflow-hidden rounded-[15px] isolate">
