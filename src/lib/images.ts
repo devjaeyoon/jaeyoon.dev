@@ -15,7 +15,7 @@ export const POST_IMAGE_PRESETS = {
   cover: {
     width: 768,
     widths: [384, 768, 1152, 1536],
-    sizes: "(max-width: 768px) calc(100vw - 20px), 768px",
+    sizes: "(max-width: 788px) calc(100vw - 20px), 768px",
   },
   hero: {
     width: 1024,

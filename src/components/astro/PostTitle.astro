@@ -29,21 +29,19 @@ const { category, title, createdAt, thumbnail } = Astro.props;
   </time>
   {
     thumbnail && (
-      <div class="mx-auto mt-10 h-[375px] w-full max-w-[768px]">
-        <div class="relative isolate h-full w-full overflow-hidden rounded-[15px]">
-          <Image
-            src={thumbnail}
-            width={POST_IMAGE_PRESETS.cover.width}
-            widths={POST_IMAGE_PRESETS.cover.widths}
-            sizes={POST_IMAGE_PRESETS.cover.sizes}
-            format={POST_IMAGE_FORMAT}
-            quality={POST_IMAGE_QUALITY}
-            alt={`${title} 게시글 대표 이미지`}
-            class="h-full w-full object-cover"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
+      <div class="mt-10 overflow-hidden rounded-[15px] isolate">
+        <Image
+          src={thumbnail}
+          width={POST_IMAGE_PRESETS.cover.width}
+          widths={POST_IMAGE_PRESETS.cover.widths}
+          sizes={POST_IMAGE_PRESETS.cover.sizes}
+          format={POST_IMAGE_FORMAT}
+          quality={POST_IMAGE_QUALITY}
+          alt={`${title} 게시글 대표 이미지`}
+          class="h-auto max-h-[480px] w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     )
   }
