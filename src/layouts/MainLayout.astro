@@ -14,7 +14,7 @@ const { title, description, image } = Astro.props;
 
 <BaseLayout title={title} description={description} image={image}>
   <Header />
-  <main class="mx-auto w-[calc(100vw-20px)] max-w-[1024px] pt-[60px] md:pt-[75px]">
+  <main class="mx-auto w-[calc(100vw-20px)] flex-1 max-w-[1024px] pt-[60px] md:pt-[75px]">
     <slot />
   </main>
   <Footer />

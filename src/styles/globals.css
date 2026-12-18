@@ -52,7 +52,8 @@
   }
 
   body {
-    @apply min-h-screen bg-background text-foreground antialiased font-sans;
+    /* 본문이 짧은 페이지에서도 푸터가 화면 맨 아래에 붙도록 main이 남는 높이를 채운다 */
+    @apply flex min-h-screen flex-col bg-background text-foreground antialiased font-sans;
     word-break: keep-all;
   }
 }
