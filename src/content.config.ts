@@ -19,7 +19,8 @@ const posts = defineCollection({
       thumbnail: image().optional(),
       category: z.string(),
       createdAt: postDateSchema,
-      development: z.boolean().nullable().optional().default(false),
+      // 홈 '대표 글'에 보일 글. 3개까지 날짜순으로 보인다.
+      recommended: z.boolean().optional().default(false),
     }),
 });
 

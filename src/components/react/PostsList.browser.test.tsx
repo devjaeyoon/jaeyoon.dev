@@ -13,7 +13,7 @@ const posts: ResponsivePostCardData[] = [
     description: "Astro description",
     category: "Astro",
     createdAt: "2026.08.28",
-    development: false,
+    recommended: false,
   },
   {
     slug: "react-post",
@@ -21,7 +21,7 @@ const posts: ResponsivePostCardData[] = [
     description: "React description",
     category: "React",
     createdAt: "2026.08.27",
-    development: false,
+    recommended: false,
   },
 ];
 
