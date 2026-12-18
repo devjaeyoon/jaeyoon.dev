@@ -9,9 +9,10 @@ const developmentPosts = await optimizePostImages(
   allPosts.filter((post) => post.development),
   "hero",
 );
+const recentPosts = await optimizePostImages(allPosts, "card");
 ---
 
 <MainLayout>
   <SlidePost client:visible name="개발 게시물" posts={developmentPosts} />
-  <RecentPostSection posts={allPosts} />
+  <RecentPostSection posts={recentPosts} />
 </MainLayout>

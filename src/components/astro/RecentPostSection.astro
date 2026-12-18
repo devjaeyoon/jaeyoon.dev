@@ -1,9 +1,9 @@
 ---
-import PostCard from "@/components/astro/PostCard.astro";
-import type { PostCardData } from "@/lib/posts";
+import PostCard from "@/components/react/PostCard";
+import type { ResponsivePostCardData } from "@/lib/posts";
 
 interface Props {
-  posts: PostCardData[];
+  posts: ResponsivePostCardData[];
 }
 
 const { posts } = Astro.props;
@@ -12,6 +12,6 @@ const { posts } = Astro.props;
 <section class="pt-20">
   <h3 class="text-[32px] font-extrabold">최신 게시글</h3>
   <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-    {posts.map((post) => <PostCard post={post} />)}
+    {posts.map((post) => <PostCard post={post} titleAs="h3" />)}
   </ul>
 </section>
